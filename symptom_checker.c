@@ -83,6 +83,13 @@ int main() {
         }
     }
 
+    for (int i = 0; i < numSymptoms; i++) {
+    if (strcmp(userSymptoms[i], "chest pain") == 0 ||
+        strcmp(userSymptoms[i], "shortness of breath") == 0) {
+        bestMatchIndex = 3;   /* Possible Cardiac Issue */
+        bestMatchCount = 1;
+    }
+}
     printf("\n-------------------------------------\n");
     if (bestMatchIndex != -1 && bestMatchCount > 0) {
         printf("Possible Condition: %s\n", diseaseList[bestMatchIndex].name);
