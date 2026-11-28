@@ -93,6 +93,10 @@ function check(){
     const n=user.filter(u=>d[1].includes(u)).length;
     if(n>bestCount){bestCount=n;best=i;}
   });
+  if(user.some(u=>["chest pain","shortness of breath"].includes(u))){
+  best=DB.findIndex(d=>d[0]==="Possible Cardiac Issue");
+  bestCount=user.filter(u=>DB[best][1].includes(u)).length;
+}
   res.className="";
   if(best>=0){
     const [name,syms,advice]=DB[best];
